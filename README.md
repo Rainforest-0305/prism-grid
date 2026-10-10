@@ -1,51 +1,21 @@
-# Prism Grid
+# Prism Grid (프리즘 그리드)
 
-**Play now: <https://rainforest-0305.github.io/prism-grid/>**
+Block puzzle game: place pieces, clear lines, keep the cascade going. The game is wrapped as an Apps-in-Toss mini-app (Granite) with a plain web build alongside.
 
-Place prism pieces, shatter full lines, and keep the cascade alive across 24 stages. Four chapters, 8 goal types, 7 special tiles, 8 themes and an endless mode.
+- Play (web build): https://rainforest-0305.github.io/prism-grid/
+- This branch holds the **source**. The `main` branch holds the built web output served by GitHub Pages.
 
-## About this repository
+## Run
 
-`Prism Grid` is an installable Progressive Web App (PWA). The whole game is a single
-self-contained HTML file with an offline service worker - there are no runtime
-network calls, no accounts, no ads and no tracking. It runs fully offline once
-installed.
-
-* Live URL: <https://rainforest-0305.github.io/prism-grid/>
-* Web app manifest: <https://rainforest-0305.github.io/prism-grid/manifest.json>
-* Service worker: <https://rainforest-0305.github.io/prism-grid/sw.js>
-* Display mode: `standalone`
-* Languages: English, Espanol, Francais, Portugues, Russian, Deutsch, Japanese, Turkce, Korean (9)
-* Offline: yes (service worker precaches the app shell and all icons)
-
-## Ownership
-
-**This repository and the GitHub account `Rainforest-0305` are owned by me, the
-author and publisher of Prism Grid.** The game, its source code, artwork and icons
-were created by the owner of this account, and this repository is the
-authoritative public source of the published web build. It is referenced as
-proof of ownership for app store submissions.
-
-## Contents
-
-| Path | Purpose |
-| --- | --- |
-| `index.html` | The complete game (single file, 9 languages) |
-| `manifest.json` | Web app manifest - name, icons, start_url, scope |
-| `sw.js` | Service worker - network-first for navigation, cache-first for assets |
-| `icons/` | 11 `any` icons (48-1024px) + 3 `maskable` icons (192/512/1024px) |
-| `screenshots/` | Store/manifest screenshots (wide + narrow form factors) |
-
-## Local run
-
-Any static file server works, e.g.:
-
-```
-python -m http.server 8080
+```bash
+npm install
+npm run web:dev    # plain web dev server (Vite)
+npm run typecheck
+npm run web:build  # web build into dist/
 ```
 
-Then open <http://localhost:8080/>.
+## Notes
 
-## License
-
-Copyright (c) 2026 Rainforest-0305. All rights reserved.
+- **Ads:** the Apps-in-Toss build contains ads (`src/adPlacements.ts`, `src/toss/`).
+- Production ad placement IDs and promotion codes are replaced with placeholders (`ait.v2.live.XXXXXXXXXXXXXXXX`, `__PROMOTION_CODE__`), so this source does not reproduce the production build as-is.
+- Build output (`dist/`), submission bundles (`*.ait`), and internal work logs are not tracked.
