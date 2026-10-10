@@ -8,7 +8,7 @@ Place prism pieces, shatter full lines, and keep the cascade alive across 24 sta
 
 `Prism Grid` is an installable Progressive Web App (PWA). The whole game is a single
 self-contained HTML file with an offline service worker - there are no runtime
-network calls, no accounts, no ads and no tracking. It runs fully offline once
+network calls, no accounts and no tracking. It runs fully offline once
 installed.
 
 * Live URL: <https://rainforest-0305.github.io/prism-grid/>
